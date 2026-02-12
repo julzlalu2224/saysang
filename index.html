@@ -1,0 +1,1220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saysang 💖 For Christia Mae</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        rose: {
+                            50: '#fff1f2',
+                            100: '#ffe4e6',
+                            200: '#fecdd3',
+                            300: '#fda4af',
+                            400: '#fb7185',
+                            500: '#f43f5e',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Dancing+Script:wght@400;700&display=swap');
+        
+        * {
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .font-script {
+            font-family: 'Dancing Script', cursive;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #fdf2f8 0%, #fce7f3 25%, #f3e8ff 50%, #fae8ff 75%, #fff1f2 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        .floating-heart {
+            position: fixed;
+            font-size: 2rem;
+            animation: float-up 8s ease-in infinite;
+            opacity: 0;
+            z-index: 0;
+        }
+        
+        @keyframes float-up {
+            0% {
+                opacity: 0;
+                transform: translateY(100vh) rotate(0deg);
+            }
+            10% {
+                opacity: 0.8;
+            }
+            90% {
+                opacity: 0.8;
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-100px) rotate(360deg);
+            }
+        }
+        
+        .heart-rain {
+            position: fixed;
+            top: -10px;
+            animation: fall 5s linear infinite;
+            opacity: 0.7;
+            z-index: 0;
+        }
+        
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+            }
+        }
+        
+        .typewriter {
+            overflow: hidden;
+            border-right: 3px solid #f43f5e;
+            white-space: nowrap;
+            animation: typing 4s steps(50, end), blink-caret 0.75s step-end infinite;
+        }
+        
+        @media (max-width: 768px) {
+            .typewriter {
+                white-space: nowrap;
+                overflow: hidden;
+                border-right: 3px solid #f43f5e;
+                animation: typing 3s steps(40, end), blink-caret 0.75s step-end infinite;
+                font-size: 2rem;
+            }
+            
+            h1 .typewriter {
+                font-size: 1.75rem;
+            }
+        }
+        
+        @keyframes typing {
+            from { width: 0 }
+            to { width: 100% }
+        }
+        
+        @keyframes blink-caret {
+            from, to { border-color: transparent }
+            50% { border-color: #f43f5e }
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-10px) scale(1.03);
+            box-shadow: 0 20px 40px rgba(244, 63, 94, 0.2);
+        }
+        
+        .btn-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .btn-hover:hover {
+            transform: scale(1.1);
+        }
+        
+        .btn-yes:hover {
+            box-shadow: 0 0 30px rgba(244, 63, 94, 0.6);
+        }
+        
+        .pulse-heart {
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        
+        /* Floating animations for background elements */
+        @keyframes float-slow {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(10deg); }
+        }
+        
+        @keyframes float-medium {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-30px) rotate(-5deg); }
+        }
+        
+        @keyframes float-fast {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(15deg); }
+        }
+        
+        .animate-float-slow {
+            animation: float-slow 6s ease-in-out infinite;
+        }
+        
+        .animate-float-medium {
+            animation: float-medium 4s ease-in-out infinite;
+        }
+        
+        .animate-float-fast {
+            animation: float-fast 5s ease-in-out infinite;
+        }
+        
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            animation: confetti-fall 3s linear forwards;
+            z-index: 9999;
+        }
+        
+        @keyframes confetti-fall {
+            to {
+                transform: translateY(100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(8px);
+            z-index: 9998;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .modal-content {
+            animation: slideUp 0.5s ease;
+        }
+        
+        @keyframes slideUp {
+            from {
+                transform: translateY(100px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        
+        .music-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            transition: all 0.3s ease;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+        
+        .music-toggle:hover {
+            transform: scale(1.1) rotate(10deg);
+        }
+        
+        /* Mobile optimizations */
+        @media (max-width: 768px) {
+            .music-toggle {
+                top: 10px;
+                right: 10px;
+                width: 45px;
+                height: 45px;
+                font-size: 1.25rem;
+            }
+        }
+        
+        html {
+            scroll-behavior: smooth;
+            scrollbar-width: none; /* Firefox */
+        }
+        
+        html::-webkit-scrollbar {
+            display: none; /* Chrome, Safari, Edge */
+        }
+        
+        body {
+            -ms-overflow-style: none; /* IE and Edge */
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #f43f5e 0%, #ec4899 50%, #a855f7 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        /* Smooth section transitions */
+        section {
+            transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1), 
+                        transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        /* Fade-in animation for elements */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1), 
+                        transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Staggered animations for grid items */
+        .card-hover {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.7s cubic-bezier(0.4, 0, 0.2, 1), 
+                        transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .card-hover.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Smooth scroll behavior */
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 2rem;
+        }
+        
+        /* Mobile optimizations */
+        @media (max-width: 768px) {
+            .max-w-5xl {
+                max-width: 100%;
+            }
+            
+            .text-5xl {
+                font-size: 2.5rem;
+            }
+            
+            .text-6xl {
+                font-size: 2.75rem;
+            }
+            
+            .md\:text-7xl {
+                font-size: 3.5rem;
+            }
+            
+            .lg\:text-8xl {
+                font-size: 4rem;
+            }
+            
+            .text-4xl {
+                font-size: 2rem;
+            }
+            
+            .text-3xl {
+                font-size: 1.75rem;
+            }
+            
+            .text-2xl {
+                font-size: 1.5rem;
+            }
+            
+            .text-xl {
+                font-size: 1.25rem;
+            }
+            
+            .px-12 {
+                padding-left: 2rem;
+                padding-right: 2rem;
+            }
+            
+            .py-5 {
+                padding-top: 1.25rem;
+                padding-bottom: 1.25rem;
+            }
+        }
+        
+        /* Touch-friendly buttons for mobile */
+        @media (max-width: 768px) {
+            button, .btn-hover {
+                min-height: 44px;
+                min-width: 44px;
+            }
+        }
+        
+        /* Scroll progress indicator */
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 3px;
+            background: linear-gradient(90deg, #f43f5e, #ec4899, #a855f7);
+            z-index: 9999;
+            transition: width 0.1s ease;
+        }
+        
+        /* Improved modal for mobile */
+        .modal-content {
+            margin: 1rem;
+            max-width: calc(100% - 2rem);
+        }
+        
+        @media (max-width: 768px) {
+            .modal-content {
+                padding: 2rem !important;
+                margin: 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body class="relative">
+    
+    <!-- Scroll Progress Bar -->
+    <div class="scroll-progress" id="scroll-progress"></div>
+    
+    <!-- Floating Hearts Background -->
+    <div id="hearts-container"></div>
+    
+    <!-- Music Toggle -->
+    <button id="music-toggle" class="music-toggle bg-white rounded-full p-4 shadow-lg btn-hover" title="Toggle Music">
+        🎵
+    </button>
+    <audio id="bg-music" loop>
+        <source src="https://cdn.pixabay.com/download/audio/2022/02/07/audio_13b0d6b7fb.mp3?filename=romantic-love-14000.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+
+    <!-- Landing Hero Section -->
+    <section id="hero" class="min-h-screen flex items-center justify-center px-4 relative z-10 overflow-hidden">
+        <!-- Decorative Background Elements -->
+        <div class="absolute inset-0 overflow-hidden">
+            <div class="absolute top-20 left-10 text-6xl opacity-20 animate-float-slow">💕</div>
+            <div class="absolute top-1/2 right-20 text-5xl opacity-20 animate-float-medium">✨</div>
+            <div class="absolute bottom-32 left-20 text-4xl opacity-20 animate-float-fast">🌸</div>
+            <div class="absolute top-1/3 left-1/4 text-3xl opacity-20 animate-float-slow">💖</div>
+            <div class="absolute bottom-1/4 right-1/3 text-5xl opacity-20 animate-float-medium">🎀</div>
+        </div>
+        
+        <div class="text-center max-w-5xl mx-auto relative z-10 px-4">
+            <!-- Decorative Top Hearts -->
+            <div class="flex justify-center gap-4 mb-8">
+                <span class="text-4xl animate-pulse">💖</span>
+                <span class="text-3xl animate-bounce">✨</span>
+                <span class="text-4xl animate-pulse">💕</span>
+            </div>
+            
+            <!-- Main Title with Enhanced Typewriter -->
+            <div class="mb-8 flex justify-center">
+                <h1 class="text-3xl md:text-5xl lg:text-8xl font-bold mb-6 leading-tight">
+                    <span class="gradient-text typewriter inline-block">Will You Be My Valentine?</span>
+                </h1>
+            </div>
+            
+            <!-- Subtitle with Name -->
+            <div class="mb-8">
+                <p class="text-4xl md:text-5xl font-bold mt-2">
+                    <span class="font-script text-rose-500 pulse-heart">Christia Mae</span>
+                </p>
+            </div>
+            
+            <!-- Tagline -->
+            <div class="mb-12">
+                <p class="text-xl md:text-2xl text-gray-600 font-light">
+                    ✨ The sweetest Teacher in the world ✨
+                </p>
+            </div>
+
+            
+            <!-- Scroll Indicator -->
+            <div class="mt-16 animate-bounce">
+                <svg class="w-8 h-8 mx-auto text-rose-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+                </svg>
+            </div>
+        </div>
+    </section>
+
+    <!-- Days Counter Section -->
+    <section id="counter" class="py-20 px-4 relative z-10">
+        <div class="max-w-4xl mx-auto">
+            <div class="bg-white/90 backdrop-blur rounded-3xl p-12 shadow-2xl text-center">
+                <div class="text-5xl mb-6">📅</div>
+                <h2 class="text-4xl md:text-5xl font-bold gradient-text mb-4">
+                    Our Journey Together
+                </h2>
+                <p class="text-xl text-gray-600 mb-8">
+                    Since December 2, 2022
+                </p>
+                
+                <!-- Counter Display -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+                    <div class="bg-gradient-to-br from-rose-100 to-pink-100 rounded-2xl p-6">
+                        <div id="days" class="text-5xl md:text-6xl font-bold text-rose-600 mb-2">0</div>
+                        <p class="text-sm text-gray-600">Days</p>
+                    </div>
+                    <div class="bg-gradient-to-br from-pink-100 to-rose-100 rounded-2xl p-6">
+                        <div id="hours" class="text-5xl md:text-6xl font-bold text-pink-600 mb-2">0</div>
+                        <p class="text-sm text-gray-600">Hours</p>
+                    </div>
+                    <div class="bg-gradient-to-br from-rose-100 to-pink-100 rounded-2xl p-6">
+                        <div id="minutes" class="text-5xl md:text-6xl font-bold text-rose-600 mb-2">0</div>
+                        <p class="text-sm text-gray-600">Minutes</p>
+                    </div>
+                    <div class="bg-gradient-to-br from-pink-100 to-rose-100 rounded-2xl p-6">
+                        <div id="seconds" class="text-5xl md:text-6xl font-bold text-pink-600 mb-2">0</div>
+                        <p class="text-sm text-gray-600">Seconds</p>
+                    </div>
+                </div>
+                
+                <p class="text-lg text-gray-700 italic">
+                    Every moment with you is precious 💖
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Memory Section -->
+    <section id="memories" class="min-h-screen py-20 px-4 relative z-10">
+        <div class="max-w-6xl mx-auto">
+            <!-- Section Header -->
+            <div class="text-center mb-20">
+                <div class="inline-block relative">
+                    <div class="absolute -inset-4 bg-gradient-to-r from-rose-200 to-pink-200 rounded-full blur-lg opacity-50"></div>
+                    <h2 class="text-4xl md:text-5xl font-bold gradient-text relative">
+                        Reasons I Love You
+                    </h2>
+                </div>
+                <p class="text-center text-gray-600 mt-6 text-lg md:text-xl">
+                    Just a few of the countless reasons... 💫
+                </p>
+                <div class="flex justify-center gap-2 mt-6">
+                    <span class="text-2xl">💖</span>
+                    <span class="text-2xl">✨</span>
+                    <span class="text-2xl">💕</span>
+                </div>
+            </div>
+            
+            <!-- Cards Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <div class="card-hover group relative bg-white rounded-3xl p-8 shadow-lg hover:shadow-2xl transition-all duration-300 overflow-hidden">
+                    <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-rose-400 to-pink-400"></div>
+                    <div class="text-6xl mb-6 group-hover:scale-110 transition-transform duration-300">📚</div>
+                    <h3 class="text-2xl font-bold text-rose-600 mb-4 group-hover:text-rose-700 transition-colors">
+                        Your Passion
+                    </h3>
+                    <p class="text-gray-600 leading-relaxed">
+                        The way you light up when teaching and inspiring young minds shows your beautiful heart. You make the world better, one student at a time.
+                    </p>
+                    <div class="mt-4 flex items-center text-rose-400 text-sm font-semibold opacity-0 group-hover:opacity-100 transition-opacity">
+                        <span>So inspiring</span>
+                        <span class="ml-2">→</span>
+                    </div>
+                </div>
+                
+                <!-- Card 2 -->
+                <div class="card-hover group relative bg-white rounded-3xl p-8 shadow-lg hover:shadow-2xl transition-all duration-300 overflow-hidden">
+                    <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-yellow-400 to-orange-400"></div>
+                    <div class="text-6xl mb-6 group-hover:scale-110 transition-transform duration-300">✨</div>
+                    <h3 class="text-2xl font-bold text-rose-600 mb-4 group-hover:text-rose-700 transition-colors">
+                        Your Smile
+                    </h3>
+                    <p class="text-gray-600 leading-relaxed">
+                        Your smile brightens even my darkest days. It's like sunshine breaking through clouds, warming everything around you.
+                    </p>
+                    <div class="mt-4 flex items-center text-rose-400 text-sm font-semibold opacity-0 group-hover:opacity-100 transition-opacity">
+                        <span>So bright</span>
+                        <span class="ml-2">→</span>
+                    </div>
+                </div>
+                
+                <!-- Card 3 -->
+                <div class="card-hover group relative bg-white rounded-3xl p-8 shadow-lg hover:shadow-2xl transition-all duration-300 overflow-hidden">
+                    <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-pink-400 to-rose-400"></div>
+                    <div class="text-6xl mb-6 group-hover:scale-110 transition-transform duration-300">💝</div>
+                    <h3 class="text-2xl font-bold text-rose-600 mb-4 group-hover:text-rose-700 transition-colors">
+                        Your Kindness
+                    </h3>
+                    <p class="text-gray-600 leading-relaxed">
+                        The gentle way you care for others, always putting their needs first. Your compassion makes you truly special.
+                    </p>
+                    <div class="mt-4 flex items-center text-rose-400 text-sm font-semibold opacity-0 group-hover:opacity-100 transition-opacity">
+                        <span>So caring</span>
+                        <span class="ml-2">→</span>
+                    </div>
+                </div>
+                
+                <!-- Card 4 -->
+                <div class="card-hover group relative bg-white rounded-3xl p-8 shadow-lg hover:shadow-2xl transition-all duration-300 overflow-hidden">
+                    <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-purple-400 to-pink-400"></div>
+                    <div class="text-6xl mb-6 group-hover:scale-110 transition-transform duration-300">🌸</div>
+                    <h3 class="text-2xl font-bold text-rose-600 mb-4 group-hover:text-rose-700 transition-colors">
+                        Your Strength
+                    </h3>
+                    <p class="text-gray-600 leading-relaxed">
+                        You handle challenges with grace and resilience. Your strength inspires me to be better every single day.
+                    </p>
+                    <div class="mt-4 flex items-center text-rose-400 text-sm font-semibold opacity-0 group-hover:opacity-100 transition-opacity">
+                        <span>So strong</span>
+                        <span class="ml-2">→</span>
+                    </div>
+                </div>
+                
+                <!-- Card 5 -->
+                <div class="card-hover group relative bg-white rounded-3xl p-8 shadow-lg hover:shadow-2xl transition-all duration-300 overflow-hidden">
+                    <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-blue-400 to-purple-400"></div>
+                    <div class="text-6xl mb-6 group-hover:scale-110 transition-transform duration-300">🎨</div>
+                    <h3 class="text-2xl font-bold text-rose-600 mb-4 group-hover:text-rose-700 transition-colors">
+                        Your Creativity
+                    </h3>
+                    <p class="text-gray-600 leading-relaxed">
+                        The way you bring creativity into everything you do, making ordinary moments magical and memorable.
+                    </p>
+                    <div class="mt-4 flex items-center text-rose-400 text-sm font-semibold opacity-0 group-hover:opacity-100 transition-opacity">
+                        <span>So creative</span>
+                        <span class="ml-2">→</span>
+                    </div>
+                </div>
+                
+                <!-- Card 6 -->
+                <div class="card-hover group relative bg-white rounded-3xl p-8 shadow-lg hover:shadow-2xl transition-all duration-300 overflow-hidden">
+                    <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-rose-400 to-purple-400"></div>
+                    <div class="text-6xl mb-6 group-hover:scale-110 transition-transform duration-300">🌟</div>
+                    <h3 class="text-2xl font-bold text-rose-600 mb-4 group-hover:text-rose-700 transition-colors">
+                        Simply You
+                    </h3>
+                    <p class="text-gray-600 leading-relaxed">
+                        Everything about you—your laugh, your quirks, your dreams. You're perfect just the way you are.
+                    </p>
+                    <div class="mt-4 flex items-center text-rose-400 text-sm font-semibold opacity-0 group-hover:opacity-100 transition-opacity">
+                        <span>Perfect</span>
+                        <span class="ml-2">→</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Interactive Question Section -->
+    <section id="question" class="min-h-screen flex items-center justify-center px-4 relative z-10">
+        <div class="max-w-2xl mx-auto text-center">
+            <div class="bg-white rounded-3xl p-12 shadow-2xl">
+                <div class="text-6xl mb-6">💕</div>
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-8">
+                    So... <span class="font-script text-5xl gradient-text">Christia Mae</span>
+                </h2>
+                <p class="text-2xl md:text-3xl font-semibold text-gray-700 mb-12">
+                    Will you be my Valentine?
+                </p>
+                
+                <div class="flex flex-col sm:flex-row gap-6 justify-center items-center">
+                    <button id="yes-btn" 
+                            class="btn-yes bg-gradient-to-r from-rose-500 to-pink-500 text-white px-12 py-5 rounded-full text-xl font-bold btn-hover shadow-lg">
+                        YES 💕
+                    </button>
+                    <button id="no-btn" 
+                            class="bg-gray-300 text-gray-700 px-12 py-5 rounded-full text-xl font-bold btn-hover">
+                        NO 😅
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final Love Note Section -->
+    <section id="final" class="min-h-screen flex items-center justify-center px-4 py-20 relative z-10">
+        <div class="max-w-3xl mx-auto text-center">
+            <div class="bg-white/80 backdrop-blur rounded-3xl p-12 shadow-xl">
+                <h2 class="text-4xl md:text-5xl font-script gradient-text mb-8">
+                    A Note From My Heart
+                </h2>
+                <div class="text-gray-700 leading-relaxed space-y-6 text-lg">
+                    <p>
+                        Dear Christia Mae,
+                    </p>
+                    <p>
+                        No matter what your answer is, I want you to know how grateful I am for you. 
+                        You've brought so much joy, laughter, and light into my life.
+                    </p>
+                    <p>
+                        Every moment with you is a treasure. Your dedication as a teacher, 
+                        the way you care for your students, and the love you share with everyone 
+                        around you—it all makes you incredibly special.
+                    </p>
+                    <p>
+                        Thank you for being exactly who you are. Thank you for your kindness, 
+                        your patience, and for making every day brighter just by being in it.
+                    </p>
+                    <p class="text-2xl font-script gradient-text mt-8">
+                        Happy Valentine's Day ❤️
+                    </p>
+                    <p class="text-sm text-gray-500 mt-8">
+                        With all my love,<br>
+                        From someone who adores you 💖
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Success Modal -->
+    <div id="success-modal" class="modal flex items-center justify-center" style="display: none;">
+        <div class="modal-content bg-white rounded-3xl p-12 max-w-lg mx-auto text-center shadow-2xl relative z-10">
+            <div class="text-7xl mb-6 pulse-heart">🎉</div>
+            <h2 class="text-4xl font-bold gradient-text mb-4">
+                Yay! I knew you'd say yes!
+            </h2>
+            <p class="text-xl text-gray-700 mb-6">
+                You just made me the happiest person in the world! 💞
+            </p>
+            <div class="text-6xl my-8">
+                💖✨🌸💝🎊
+            </div>
+            <p class="text-lg text-gray-600 mb-8">
+                Get ready for the best Valentine's Day ever, <span class="font-script text-2xl text-rose-500">Christia Mae</span>!
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <button onclick="closeModal()" 
+                        class="bg-gradient-to-r from-rose-500 to-pink-500 text-white px-8 py-3 rounded-full text-lg font-semibold btn-hover shadow-lg">
+                    Close
+                </button>
+                <button onclick="claimReward()" 
+                        class="bg-gradient-to-r from-purple-500 to-pink-500 text-white px-8 py-3 rounded-full text-lg font-semibold btn-hover shadow-lg">
+                    🎁 Claim Your Reward!
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Reward Modal with Scratch Image -->
+    <div id="reward-modal" class="modal flex items-center justify-center" style="display: none;">
+        <div class="modal-content bg-white rounded-3xl p-8 max-w-2xl mx-auto text-center shadow-2xl relative z-10">
+            <div class="text-5xl mb-4">🎁</div>
+            <h2 class="text-4xl font-bold gradient-text mb-6">
+                Your Special Reward!
+            </h2>
+            <p class="text-lg text-gray-600 mb-6">
+                Scratch to reveal your Valentine's surprise! ✨
+            </p>
+            
+            <!-- Scratch Image Container -->
+            <div class="relative mx-auto mb-6" style="max-width: 600px; aspect-ratio: 3/2;">
+                <!-- Image underneath (revealed when scratched) -->
+                <div id="reward-image-container" class="absolute inset-0 bg-gradient-to-br from-rose-100 to-pink-100 rounded-2xl flex items-center justify-center overflow-hidden">
+                    <img src="reward.png" alt="Valentine's Reward" class="max-w-full max-h-full object-contain">
+                </div>
+                
+                <!-- Scratch canvas (on top) -->
+                <canvas id="reward-scratch" class="absolute inset-0 w-full h-full rounded-2xl cursor-crosshair" style="width: 100%; height: 100%;"></canvas>
+                
+                <!-- Progress indicator -->
+                <div class="mt-4 text-sm text-gray-500">
+                    <span id="reward-scratch-progress">0</span>% scratched
+                </div>
+            </div>
+            
+            <button onclick="closeRewardModal()" 
+                    class="bg-gradient-to-r from-rose-500 to-pink-500 text-white px-8 py-3 rounded-full text-lg font-semibold btn-hover shadow-lg">
+                Close 💕
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Floating Hearts Animation
+        function createFloatingHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'floating-heart';
+            heart.innerHTML = Math.random() > 0.5 ? '💖' : '💕';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDelay = Math.random() * 3 + 's';
+            heart.style.animationDuration = (Math.random() * 4 + 6) + 's';
+            document.getElementById('hearts-container').appendChild(heart);
+            
+            setTimeout(() => {
+                heart.remove();
+            }, 10000);
+        }
+
+        // Create hearts periodically
+        setInterval(createFloatingHeart, 800);
+        
+        // Initial hearts
+        for (let i = 0; i < 5; i++) {
+            setTimeout(createFloatingHeart, i * 200);
+        }
+
+        // Smooth scroll function
+        function scrollToSection(id) {
+            document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // NO button dodging
+        const noBtn = document.getElementById('no-btn');
+        let dodgeCount = 0;
+        
+        function dodgeButton() {
+            dodgeCount++;
+            const x = Math.random() * (window.innerWidth - 200);
+            const y = Math.random() * (window.innerHeight - 100);
+            
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = x + 'px';
+            noBtn.style.top = y + 'px';
+            noBtn.style.transition = 'all 0.3s ease';
+            
+            // Make NO button smaller and YES button bigger
+            noBtn.style.transform = `scale(${1 - dodgeCount * 0.1})`;
+            document.getElementById('yes-btn').style.transform = `scale(${1 + dodgeCount * 0.15})`;
+            
+            if (dodgeCount > 5) {
+                noBtn.innerHTML = 'You sure? �';
+            }
+            if (dodgeCount > 10) {
+                noBtn.innerHTML = 'Really?? 😢';
+            }
+        }
+
+        noBtn.addEventListener('mouseenter', dodgeButton);
+        noBtn.addEventListener('touchstart', dodgeButton);
+
+        // YES button - Show modal with confetti
+        document.getElementById('yes-btn').addEventListener('click', function() {
+            showModal();
+            createConfetti();
+            triggerHeartRain();
+        });
+
+        function showModal() {
+            document.getElementById('success-modal').style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            document.getElementById('success-modal').style.display = 'none';
+            document.body.style.overflow = 'auto';
+            scrollToSection('final');
+        }
+
+        function claimReward() {
+            // Close success modal and open reward modal
+            document.getElementById('success-modal').style.display = 'none';
+            document.body.style.overflow = 'auto';
+            const rewardModal = document.getElementById('reward-modal');
+            rewardModal.style.display = 'flex';
+            
+            // Wait for next frame to ensure modal is fully rendered
+            requestAnimationFrame(() => {
+                initRewardScratchCard();
+            });
+        }
+
+        // Confetti Animation
+        function createConfetti() {
+            const colors = ['#f43f5e', '#ec4899', '#a855f7', '#fbbf24', '#34d399'];
+            const emojis = ['💖', '💕', '✨', '🌸', '💝', '🎊'];
+            
+            for (let i = 0; i < 100; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    const isEmoji = Math.random() > 0.7;
+                    
+                    if (isEmoji) {
+                        confetti.innerHTML = emojis[Math.floor(Math.random() * emojis.length)];
+                        confetti.style.fontSize = '20px';
+                    } else {
+                        confetti.className = 'confetti';
+                        confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                        confetti.style.width = Math.random() * 15 + 5 + 'px';
+                        confetti.style.height = confetti.style.width;
+                    }
+                    
+                    confetti.style.position = 'fixed';
+                    confetti.style.left = Math.random() * 100 + 'vw';
+                    confetti.style.top = '-10px';
+                    confetti.style.zIndex = '9999';
+                    confetti.style.animation = `confetti-fall ${Math.random() * 2 + 2}s linear forwards`;
+                    
+                    document.body.appendChild(confetti);
+                    
+                    setTimeout(() => confetti.remove(), 4000);
+                }, i * 30);
+            }
+        }
+
+        // Heart Rain
+        function triggerHeartRain() {
+            for (let i = 0; i < 30; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.className = 'heart-rain';
+                    heart.innerHTML = '💖';
+                    heart.style.left = Math.random() * 100 + 'vw';
+                    heart.style.fontSize = Math.random() * 20 + 15 + 'px';
+                    heart.style.animationDelay = Math.random() * 2 + 's';
+                    heart.style.animationDuration = Math.random() * 3 + 3 + 's';
+                    document.body.appendChild(heart);
+                    
+                    setTimeout(() => heart.remove(), 6000);
+                }, i * 100);
+            }
+        }
+
+        // Music Toggle
+        const musicToggle = document.getElementById('music-toggle');
+        const bgMusic = document.getElementById('bg-music');
+        let musicPlaying = false;
+
+        // Set volume
+        bgMusic.volume = 0.5;
+        
+        // Try to autoplay music on page load
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                bgMusic.play().then(() => {
+                    musicPlaying = true;
+                    musicToggle.innerHTML = '🔇';
+                }).catch(e => {
+                    console.log('Autoplay prevented, waiting for user interaction');
+                    // Music will start when user clicks the toggle
+                });
+            }, 1000);
+        });
+
+        musicToggle.addEventListener('click', function() {
+            if (musicPlaying) {
+                bgMusic.pause();
+                musicToggle.innerHTML = '🎵';
+                musicPlaying = false;
+            } else {
+                bgMusic.play();
+                musicToggle.innerHTML = '🔇';
+                musicPlaying = true;
+            }
+        });
+
+        // Typewriter effect control
+        window.addEventListener('load', () => {
+            const typewriter = document.querySelector('.typewriter');
+            // After typing animation completes, ensure full text is visible
+            setTimeout(() => {
+                typewriter.style.width = 'auto';
+                typewriter.style.borderRight = 'none';
+                typewriter.style.overflow = 'visible';
+            }, 3500);
+        });
+
+        // Days Counter
+        function updateCounter() {
+            const startDate = new Date('December 2, 2022 00:00:00').getTime();
+            const now = new Date().getTime();
+            const difference = now - startDate;
+            
+            const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((difference % (1000 * 60)) / 1000);
+            
+            document.getElementById('days').textContent = days;
+            document.getElementById('hours').textContent = hours.toString().padStart(2, '0');
+            document.getElementById('minutes').textContent = minutes.toString().padStart(2, '0');
+            document.getElementById('seconds').textContent = seconds.toString().padStart(2, '0');
+        }
+        
+        // Update counter immediately and then every second
+        updateCounter();
+        setInterval(updateCounter, 1000);
+
+        // Scroll-triggered animations
+        const observerOptions = {
+            threshold: 0.15,
+            rootMargin: '0px 0px -10% 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    // Add staggered delay for grid items
+                    if (entry.target.classList.contains('card-hover')) {
+                        const cards = Array.from(entry.target.parentElement.children);
+                        const index = cards.indexOf(entry.target);
+                        entry.target.style.transitionDelay = `${index * 0.15}s`;
+                    }
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all cards and sections
+        document.addEventListener('DOMContentLoaded', () => {
+            // Animate cards in memories section
+            const cards = document.querySelectorAll('.card-hover');
+            cards.forEach(card => {
+                observer.observe(card);
+            });
+            
+            // Animate section headers
+            const headers = document.querySelectorAll('h2.gradient-text');
+            headers.forEach(header => {
+                observer.observe(header);
+            });
+            
+            // Animate fade-in elements
+            const fadeElements = document.querySelectorAll('.fade-in');
+            fadeElements.forEach(el => {
+                observer.observe(el);
+            });
+            
+            // Initialize scroll progress
+            updateScrollProgress();
+        });
+
+        // Parallax effect for hero background elements
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const heroElements = document.querySelectorAll('#hero .absolute');
+            
+            heroElements.forEach((el, index) => {
+                const speed = 0.2 + (index * 0.1);
+                const yPos = -(scrolled * speed);
+                el.style.transform = `translateY(${yPos}px)`;
+            });
+        });
+
+        // Scroll progress indicator
+        function updateScrollProgress() {
+            const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+            const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const progress = (scrollTop / scrollHeight) * 100;
+            document.getElementById('scroll-progress').style.width = progress + '%';
+        }
+        
+        window.addEventListener('scroll', updateScrollProgress);
+
+        // Back to Top Button
+        let backToTopBtn;
+        
+        function createBackToTopButton() {
+            backToTopBtn = document.createElement('button');
+            backToTopBtn.innerHTML = '↑';
+            backToTopBtn.className = 'fixed bottom-6 right-6 bg-gradient-to-r from-rose-500 to-pink-500 text-white w-12 h-12 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 opacity-0 invisible z-50 flex items-center justify-center text-xl font-bold btn-hover';
+            backToTopBtn.style.transform = 'translateY(20px)';
+            backToTopBtn.setAttribute('aria-label', 'Back to top');
+            backToTopBtn.onclick = () => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            };
+            document.body.appendChild(backToTopBtn);
+            
+            // Show/hide button based on scroll position
+            window.addEventListener('scroll', () => {
+                if (window.pageYOffset > 500) {
+                    backToTopBtn.style.opacity = '1';
+                    backToTopBtn.style.visibility = 'visible';
+                    backToTopBtn.style.transform = 'translateY(0)';
+                } else {
+                    backToTopBtn.style.opacity = '0';
+                    backToTopBtn.style.visibility = 'hidden';
+                    backToTopBtn.style.transform = 'translateY(20px)';
+                }
+            });
+        }
+        
+        // Initialize back to top button after page load
+        window.addEventListener('load', createBackToTopButton);
+
+        // Reward Modal Scratch Card
+        let rewardCanvas, rewardCtx, rewardRevealed = false;
+
+        function initRewardScratchCard() {
+            rewardCanvas = document.getElementById('reward-scratch');
+            rewardCtx = rewardCanvas.getContext('2d');
+            
+            // Get the actual displayed size
+            const container = rewardCanvas.parentElement;
+            const rect = container.getBoundingClientRect();
+            
+            // Ensure we have valid dimensions
+            if (rect.width === 0 || rect.height === 0) {
+                console.warn('Canvas container has zero dimensions, retrying...');
+                setTimeout(initRewardScratchCard, 100);
+                return;
+            }
+            
+            // Set canvas internal resolution to match displayed size
+            rewardCanvas.width = rect.width;
+            rewardCanvas.height = rect.height;
+            
+            // Fill with silver coating
+            rewardCtx.fillStyle = '#C0C0C0';
+            rewardCtx.fillRect(0, 0, rewardCanvas.width, rewardCanvas.height);
+            
+            // Add texture
+            for (let i = 0; i < 2000; i++) {
+                rewardCtx.fillStyle = `rgba(255, 255, 255, ${Math.random() * 0.3})`;
+                rewardCtx.fillRect(
+                    Math.random() * rewardCanvas.width,
+                    Math.random() * rewardCanvas.height,
+                    2, 2
+                );
+            }
+            
+            // Add text
+            rewardCtx.font = 'bold 28px Poppins, sans-serif';
+            rewardCtx.fillStyle = '#666';
+            rewardCtx.textAlign = 'center';
+            rewardCtx.textBaseline = 'middle';
+            rewardCtx.fillText('✨ Scratch Here! ✨', rewardCanvas.width / 2, rewardCanvas.height / 2);
+            
+            rewardRevealed = false;
+            setupRewardScratchEvents();
+        }
+
+        function setupRewardScratchEvents() {
+            let isScratching = false;
+            let lastPoint = null;
+            
+            function getPos(e) {
+                const rect = rewardCanvas.getBoundingClientRect();
+                const scaleX = rewardCanvas.width / rect.width;
+                const scaleY = rewardCanvas.height / rect.height;
+                let clientX, clientY;
+                if (e.touches && e.touches.length > 0) {
+                    clientX = e.touches[0].clientX;
+                    clientY = e.touches[0].clientY;
+                } else {
+                    clientX = e.clientX;
+                    clientY = e.clientY;
+                }
+                return {
+                    x: (clientX - rect.left) * scaleX,
+                    y: (clientY - rect.top) * scaleY
+                };
+            }
+            
+            function scratch(x, y) {
+                rewardCtx.globalCompositeOperation = 'destination-out';
+                rewardCtx.beginPath();
+                rewardCtx.arc(x, y, 30, 0, Math.PI * 2);
+                rewardCtx.fill();
+                
+                if (lastPoint) {
+                    rewardCtx.beginPath();
+                    rewardCtx.moveTo(lastPoint.x, lastPoint.y);
+                    rewardCtx.lineTo(x, y);
+                    rewardCtx.lineWidth = 60;
+                    rewardCtx.lineCap = 'round';
+                    rewardCtx.stroke();
+                }
+                lastPoint = { x, y };
+            }
+            
+            function checkProgress() {
+                const imageData = rewardCtx.getImageData(0, 0, rewardCanvas.width, rewardCanvas.height);
+                const pixels = imageData.data;
+                let transparent = 0;
+                for (let i = 3; i < pixels.length; i += 4) {
+                    if (pixels[i] < 128) transparent++;
+                }
+                const percent = Math.round((transparent / (rewardCanvas.width * rewardCanvas.height)) * 100);
+                document.getElementById('reward-scratch-progress').textContent = percent;
+                
+                if (percent > 95 && !rewardRevealed) {
+                    rewardRevealed = true;
+                    revealRewardImage();
+                }
+            }
+            
+            // Mouse events
+            rewardCanvas.addEventListener('mousedown', (e) => {
+                isScratching = true;
+                lastPoint = null;
+                const pos = getPos(e);
+                scratch(pos.x, pos.y);
+            });
+            
+            rewardCanvas.addEventListener('mousemove', (e) => {
+                if (!isScratching) return;
+                const pos = getPos(e);
+                scratch(pos.x, pos.y);
+                checkProgress();
+            });
+            
+            rewardCanvas.addEventListener('mouseup', () => {
+                isScratching = false;
+                lastPoint = null;
+            });
+            
+            rewardCanvas.addEventListener('mouseleave', () => {
+                isScratching = false;
+                lastPoint = null;
+            });
+            
+            // Touch events
+            rewardCanvas.addEventListener('touchstart', (e) => {
+                e.preventDefault();
+                isScratching = true;
+                lastPoint = null;
+                const pos = getPos(e);
+                scratch(pos.x, pos.y);
+            });
+            
+            rewardCanvas.addEventListener('touchmove', (e) => {
+                e.preventDefault();
+                if (!isScratching) return;
+                const pos = getPos(e);
+                scratch(pos.x, pos.y);
+                checkProgress();
+            });
+            
+            rewardCanvas.addEventListener('touchend', () => {
+                isScratching = false;
+                lastPoint = null;
+            });
+        }
+
+        function revealRewardImage() {
+            setTimeout(() => {
+                rewardCtx.clearRect(0, 0, rewardCanvas.width, rewardCanvas.height);
+                document.getElementById('reward-scratch-progress').textContent = '100';
+                
+                setTimeout(() => {
+                    rewardCanvas.style.transition = 'opacity 0.5s ease';
+                    rewardCanvas.style.opacity = '0';
+                    setTimeout(() => {
+                        rewardCanvas.style.display = 'none';
+                    }, 500);
+                }, 300);
+            }, 200);
+        }
+
+        function closeRewardModal() {
+            document.getElementById('reward-modal').style.display = 'none';
+            // Reset for next time
+            if (rewardCanvas) {
+                rewardCanvas.style.display = 'block';
+                rewardCanvas.style.opacity = '1';
+            }
+        }
+    </script>
+</body>
+</html>
